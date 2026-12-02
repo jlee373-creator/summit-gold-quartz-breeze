@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { viteSingleFile } from "vite-plugin-singlefile";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -180,5 +181,6 @@ export default defineConfig(({ command }) => ({
         ]
       : []),
     viteReact(),
+    viteSingleFile()
   ],
 }));
