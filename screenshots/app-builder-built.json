@@ -1,0 +1,43 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Welcome to Folio · Folio",
+      "hasCanvas": false,
+      "bodyTextLen": 344,
+      "bodyTextHash": "12e0f58454cad4821cc042f8adb8064c56813ec4d4f094ddfbd63303577f86b7",
+      "bodyTextPrefix": "Skip to note Folio New note 3 notes Welcome to Folio 2m ago A qu",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Welcome to Folio · Folio",
+      "hasCanvas": false,
+      "bodyTextLen": 246,
+      "bodyTextHash": "54a6850e27f2854fab2c2066e74704808ff3815a7c453628889b89d51b860522",
+      "bodyTextPrefix": "Skip to note Folio New note 3 notes Welcome to Folio 2m ago A qu",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. Custom cards are the default for games of every kind (DOM board/word games included), whimsical apps, creative tools, and brand-forward pages — only plain utilities (converters, CRUD trackers, admin dashboards) keep the placeholder. If this app is not a plain utility, finish the brand-asset pass per /workspace/.grok/skills/og/SKILL.md."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text replaced (similar length, page start changed)",
+    "mobile: body text replaced (similar length, page start changed)"
+  ]
+}

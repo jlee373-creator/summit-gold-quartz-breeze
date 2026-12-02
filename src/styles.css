@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/newsreader/wght.css";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+
+@theme {
+  --color-paper: #f6f3ec;
+  --color-paper-raised: #fffcf8;
+  --color-sidebar: #ebe6dc;
+  --color-ink: #1c1b18;
+  --color-muted: #5c564e;
+  --color-faint: #8a8278;
+  --color-line: #d5cec3;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", palatino, georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", menlo, consolas, monospace;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  html {
+    height: 100%;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-ink) 16%, var(--color-paper));
+  }
+
+  mark {
+    background: color-mix(in oklab, var(--color-ink) 14%, transparent);
+    color: inherit;
+    border-radius: 0.15em;
+  }
+}
+
+.app-shell {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.scroll-pane {
+  overscroll-behavior: contain;
+}
+
+.writing-field {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  resize: none;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  caret-color: var(--color-ink);
+}
+
+.writing-field:focus,
+.writing-field:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.writing-field::placeholder {
+  color: var(--color-faint);
+}
+
+.sheet-input {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.35rem + 1.1vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.sheet-input::placeholder {
+  font-style: italic;
+  font-weight: 450;
+}
+
+.sheet-body {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 430;
+  line-height: 1.6;
+  tab-size: 2;
+  overflow-wrap: break-word;
+}
+
+.sheet-body::placeholder {
+  font-style: italic;
+}
+
+.press {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease;
+}
+
+.press:active {
+  transform: scale(0.98);
+}
+
+.note-active {
+  background: var(--color-paper-raised);
+  box-shadow: inset 2px 0 0 var(--color-ink);
+}
+
+.overlay-backdrop {
+  background: color-mix(in oklab, var(--color-ink) 36%, transparent);
+  animation: overlay-fade 150ms ease;
+}
+
+.overlay-panel {
+  border: 1px solid var(--color-line);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--color-ink) 16%, transparent);
+  animation: overlay-rise 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  transform: translateY(-200%);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.prose-folio {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.prose-folio > :first-child {
+  margin-top: 0;
+}
+
+.prose-folio h2,
+.prose-folio h3,
+.prose-folio h4 {
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.prose-folio h2 {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.5rem;
+}
+
+.prose-folio h3 {
+  margin: 1.35em 0 0.35em;
+  font-size: 1.25rem;
+}
+
+.prose-folio h4 {
+  margin: 1.2em 0 0.3em;
+  font-size: 1.0625rem;
+}
+
+.prose-folio p,
+.prose-folio blockquote {
+  margin: 0.85em 0;
+  text-wrap: pretty;
+}
+
+.prose-folio blockquote {
+  border-left: 2px solid var(--color-line);
+  padding-left: 1rem;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.prose-folio a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.prose-folio strong {
+  font-weight: 620;
+}
+
+.prose-folio :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--color-sidebar);
+  padding: 0.08em 0.35em;
+  border-radius: 0.25rem;
+}
+
+.prose-folio pre {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.9rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.prose-folio pre code {
+  font-family: var(--font-mono);
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.prose-folio ul,
+.prose-folio ol {
+  margin: 0.8em 0;
+  padding-left: 1.25rem;
+}
+
+.prose-folio ul {
+  list-style: disc;
+}
+
+.prose-folio ol {
+  list-style: decimal;
+}
+
+.prose-folio li {
+  margin: 0.25em 0;
+}
+
+.prose-folio li.task {
+  list-style: none;
+  margin-left: -1.25rem;
+}
+
+.prose-folio li.task label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding-top: 0.4rem;
+  cursor: pointer;
+}
+
+.prose-folio li.task input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.28rem;
+  accent-color: var(--color-ink);
+}
+
+.prose-folio li.task:has(input:checked) span {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--color-muted) 75%, transparent);
+}
+
+.prose-folio hr {
+  margin: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.prose-folio del {
+  color: var(--color-muted);
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .overlay-backdrop,
+  .overlay-panel {
+    animation: none;
+    transition: none;
+  }
+
+  .press:active {
+    transform: none;
+  }
+}
