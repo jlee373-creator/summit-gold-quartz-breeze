@@ -180,6 +180,5 @@ export default defineConfig(({ command }) => ({
         ]
       : []),
     viteReact(),
-    viteSingleFile()
   ],
 }));
