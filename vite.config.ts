@@ -145,7 +145,8 @@ function authPopupPlugin(): Plugin {
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
-export default defineConfig(({ command, isPreview }) => ({
+export default defineConfig(() => ({
+  base: '/summit-gold-quartz-breeze/',
   server: {
     host: "0.0.0.0",
     port: 8080,
